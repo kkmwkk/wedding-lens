@@ -1,0 +1,284 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   WeddingLens — Design System
+   감성적 화이트/베이지/로즈 톤 + 프리미엄 웨딩 컨셉
+   ============================================================ */
+
+:root {
+  /* Brand Colors */
+  --color-cream-50: #FFFCF7;
+  --color-cream-100: #FFF8ED;
+  --color-cream-200: #FFF0D6;
+  --color-cream-300: #FFE4B8;
+  --color-cream-400: #FFD49A;
+
+  --color-rose-50: #FFF5F5;
+  --color-rose-100: #FFE8E8;
+  --color-rose-200: #FFCBCB;
+  --color-rose-300: #FFA3A3;
+  --color-rose-400: #FF7A7A;
+  --color-rose-500: #E85D5D;
+
+  --color-sage-50: #F4F8F5;
+  --color-sage-100: #E8F0EA;
+  --color-sage-200: #C5D8CA;
+  --color-sage-300: #9BBFA3;
+  --color-sage-400: #73A67E;
+  --color-sage-500: #5A8B65;
+
+  --color-taupe-50: #FAF8F6;
+  --color-taupe-100: #F2EDE8;
+  --color-taupe-200: #E3D9D0;
+  --color-taupe-300: #CFC0B2;
+  --color-taupe-400: #B8A594;
+  --color-taupe-500: #9D8B78;
+  --color-taupe-600: #7A6B5A;
+  --color-taupe-700: #5C5043;
+  --color-taupe-800: #3D352D;
+  --color-taupe-900: #1F1B17;
+
+  --color-gold-400: #D4A574;
+  --color-gold-500: #C4945F;
+  --color-gold-600: #A67B4B;
+
+  /* Semantic */
+  --color-bg-primary: #FFFCF7;
+  --color-bg-secondary: #FFF8ED;
+  --color-bg-card: #FFFFFF;
+  --color-bg-overlay: rgba(31, 27, 23, 0.6);
+
+  --color-text-primary: #1F1B17;
+  --color-text-secondary: #5C5043;
+  --color-text-muted: #9D8B78;
+  --color-text-accent: #A67B4B;
+
+  --color-border-light: #F2EDE8;
+  --color-border-default: #E3D9D0;
+  --color-border-gold: #D4A574;
+
+  /* Score Colors */
+  --color-score-high: #10B981;
+  --color-score-mid: #F59E0B;
+  --color-score-low: #EF4444;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04);
+  --shadow-card-hover: 0 4px 16px rgba(0,0,0,0.08), 0 8px 32px rgba(0,0,0,0.06);
+  --shadow-modal: 0 8px 40px rgba(0,0,0,0.12);
+  --shadow-glow: 0 0 20px rgba(212, 165, 116, 0.15);
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+}
+
+/* ============================================================
+   Reset & Base
+   ============================================================ */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================================
+   Scrollbar
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream-100);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-taupe-300);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-taupe-400);
+}
+
+/* ============================================================
+   Glass Utility
+   ============================================================ */
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out both;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.4s ease-out both;
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.4s ease-out both;
+}
+
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+
+/* ============================================================
+   Leaflet Overrides
+   ============================================================ */
+.leaflet-container {
+  font-family: var(--font-sans) !important;
+  z-index: 1;
+}
+
+.custom-marker {
+  background: none !important;
+  border: none !important;
+}
+
+.marker-pin {
+  width: 36px;
+  height: 36px;
+  border-radius: 50% 50% 50% 0;
+  background: linear-gradient(135deg, var(--color-gold-400), var(--color-gold-600));
+  position: relative;
+  transform: rotate(-45deg);
+  box-shadow: 0 2px 8px rgba(166, 123, 75, 0.4);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.marker-pin:hover {
+  transform: rotate(-45deg) scale(1.15);
+  box-shadow: 0 4px 16px rgba(166, 123, 75, 0.6);
+}
+
+.marker-pin.active {
+  background: linear-gradient(135deg, var(--color-rose-400), var(--color-rose-500));
+  box-shadow: 0 4px 16px rgba(232, 93, 93, 0.5);
+}
+
+.marker-pin::after {
+  content: '';
+  width: 18px;
+  height: 18px;
+  margin: 9px 0 0 9px;
+  background: #fff;
+  position: absolute;
+  border-radius: 50%;
+}
+
+.marker-label {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  pointer-events: none;
+}
+
+/* ============================================================
+   Score Badges
+   ============================================================ */
+.score-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 14px;
+  color: white;
+}
+
+.score-high {
+  background: linear-gradient(135deg, #10B981, #059669);
+}
+
+.score-mid {
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+}
+
+.score-low {
+  background: linear-gradient(135deg, #EF4444, #DC2626);
+}
+
+/* ============================================================
+   Leaflet Popup
+   ============================================================ */
+.leaflet-popup-content-wrapper {
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-card-hover) !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  min-width: 220px;
+}
+
+.leaflet-popup-tip {
+  box-shadow: none !important;
+}
